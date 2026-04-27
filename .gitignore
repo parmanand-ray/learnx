@@ -1,0 +1,95 @@
+# =========================
+# Node.js
+# =========================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment variables (VERY IMPORTANT)
+.env
+.env.*
+!.env.example
+
+# =========================
+# Logs
+# =========================
+logs
+*.log
+
+# =========================
+# Runtime data
+# =========================
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# =========================
+# Coverage
+# =========================
+coverage/
+
+# =========================
+# Build folders
+# =========================
+dist/
+build/
+
+# React specific
+frontend/build/
+
+# =========================
+# OS files
+# =========================
+.DS_Store
+Thumbs.db
+
+# =========================
+# IDE / Editor
+# =========================
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# =========================
+# Temporary files
+# =========================
+tmp/
+temp/
+
+# =========================
+# MongoDB
+# =========================
+*.mongodb
+dump/
+
+# =========================
+# Misc
+# =========================
+*.local
+
+# =========================
+# Optional: ignore uploads
+# =========================
+uploads/
+public/uploads/
+
+# =========================
+# Next.js (if used)
+# =========================
+.next/
+out/
+
+# =========================
+# Cache
+# =========================
+.cache/
+.parcel-cache/
+
+# =========================
+# TypeScript
+# =========================
+*.tsbuildinfo
