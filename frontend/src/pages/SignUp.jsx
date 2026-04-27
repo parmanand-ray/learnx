@@ -1,125 +1,159 @@
-import React from "react";
+import React, { useState } from "react";
 import logo from "../assets/logo.png";
+import { FaRegEye } from "react-icons/fa";
+import { IoMdEyeOff } from "react-icons/io";
+import { Link } from "react-router-dom";
 const SignUp = () => {
-  return (
-    <div className="bg-[#dddbdb] w-[100vw] h-[100vh] flex items-center justify-center">
-      <form
-        className="w-[90%] md:w-200 h-160 bg-[#e30e0d] shadow-xl rounded-2xl flex"
-        action=""
-      >
-        {/* left */}
-        <div className="md:w-[50%] w-[100%] h-[100%] flex flex-col items-center justify-center gap-3  ">
-          <div className="">
-            <div className="w-full max-w-md mx-auto space-y-6">
-              {/* Heading */}
-              <div className="text-center space-y-1">
-                <h1 className="text-3xl md:text-4xl font-bold text-black">
-                  Let’s Get Started
-                </h1>
-                <h2 className="text-white/80 text-lg md:text-xl font-medium">
-                  Create your account
-                </h2>
-              </div>
+  const [pass, setPassword] = useState("password");
 
-              {/* Name */}
-              <div className=" mt-0">
-                <label
-                  htmlFor="name"
-                  className="text-white text-sm font-medium "
-                >
+  return (
+    <div className="min-h-screen w-full bg-gradient-to-br from-[#f5f5f5] via-[#eeeeee] to-[#d9d9d9] flex items-center justify-center px-4 py-8">
+      <div className="w-full max-w-5xl min-h-[620px] bg-white rounded-[28px] shadow-2xl overflow-hidden grid grid-cols-1 md:grid-cols-2">
+        {/* Left Form */}
+        <form className="bg-[#2e0ee7cc] px-6 sm:px-10 md:px-12 py-10 flex flex-col justify-center relative overflow-hidden">
+          <div className="absolute -top-24 -left-24 w-64 h-64 bg-white/10 rounded-full"></div>
+          <div className="absolute -bottom-28 -right-20 w-72 h-72 bg-black/10 rounded-full"></div>
+
+          <div className="relative z-10 max-w-md w-full mx-auto">
+            <div className="mb-8">
+              <h1 className="text-3xl md:text-4xl font-bold text-white">
+                Create Account
+              </h1>
+              <p className="text-white/80 mt-2">
+                Start your learning journey with us today.
+              </p>
+            </div>
+
+            <div className="space-y-4">
+              <div>
+                <label className="text-white text-sm font-medium">
                   Full Name
                 </label>
                 <input
-                  id="name"
                   type="text"
                   placeholder="Enter your name"
-                  className="w-full px-4 py-2 rounded-md bg-white text-gray-900 placeholder-gray-400 
-      focus:outline-none focus:ring-2 focus:ring-black transition mb-1"
+                  className="mt-2 w-full px-4 py-3 rounded-xl bg-white/95 text-gray-900 placeholder-gray-400 outline-none focus:ring-2 focus:ring-black transition"
                 />
               </div>
 
-              {/* Email */}
-              <div className="mt-0">
-                <label
-                  htmlFor="email"
-                  className="text-white text-sm font-medium"
-                >
-                  Email
+              <div>
+                <label className="text-white text-sm font-medium">
+                  Email Address
                 </label>
                 <input
-                  id="email"
                   type="email"
                   placeholder="Enter your email"
-                  className="w-full px-4 py-2 rounded-md bg-white text-gray-900 placeholder-gray-400 
-      focus:outline-none focus:ring-2 focus:ring-black transition mb-1"
+                  className="mt-2 w-full px-4 py-3 rounded-xl bg-white/95 text-gray-900 placeholder-gray-400 outline-none focus:ring-2 focus:ring-black transition"
                 />
               </div>
 
-              {/* Password */}
-              <div className="mt-0">
-                <label
-                  htmlFor="password"
-                  className="text-white text-sm font-medium"
-                >
+              <div className="relative">
+                <label className="text-white text-sm font-medium">
                   Password
                 </label>
                 <input
-                  id="password"
-                  type="password"
-                  placeholder="Enter your password"
-                  className="w-full px-4 py-2  rounded-md bg-white text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-black transition mb-1"
+                  type={pass}
+                  placeholder="Create password"
+                  className="mt-2 w-full px-4 py-3 rounded-xl bg-white/95 text-gray-900 placeholder-gray-400 outline-none focus:ring-2 focus:ring-black transition"
                 />
+                {pass === "password" ? (
+                  <IoMdEyeOff
+                    onClick={() => setPassword("text")}
+                    className="absolute w-[20px] h-[20px] cursor-pointer right-[5%] bottom-[15%]"
+                  />
+                ) : (
+                  <FaRegEye
+                    onClick={() => setPassword("password")}
+                    className="absolute w-[20px] h-[20px] cursor-pointer right-[5%] bottom-[15%]"
+                  />
+                )}
               </div>
-              <div className="flex md:w-[50%] w-[70%] items-center justify-between">
-                <span className="px-[10px] py-[5px] border-[2px] border-[#e7e6e6] rounded-xl  hover:border-black">
-                  Student
-                </span>
-                &nbsp; &nbsp; &nbsp;
-                <span className="px-[10px] py-[5px] border-[2px] border-[#e7e6e6] rounded-xl cursor-pointer hover:border-black">
-                  Educator
-                </span>
-              </div>
+            </div>
 
-              {/* Button */}
+            <div className="mt-5 grid grid-cols-2 gap-3">
               <button
-                type="submit"
-                className="w-full py-3 rounded-md bg-black text-white font-semibold tracking-wide hover:bg-gray-900 transition duration-200 mb-1 not-first:"
+                type="button"
+                className="py-2.5 rounded-xl border-2 border-white text-white font-medium hover:bg-white hover:text-[#e30e0d] transition"
               >
-                Create Account
+                Student
               </button>
-              <div className="w-[80%] flex items-center gap-3 mx-8 mb-1">
-                <div className="flex-1 h-[1px] bg-gray-300"></div>
+              <button
+                type="button"
+                className="py-2.5 rounded-xl border-2 border-white text-white font-medium hover:bg-white hover:text-[#e30e0d] transition"
+              >
+                Educator
+              </button>
+            </div>
 
-                <span className="text-sm text-gray-200 whitespace-nowrap">
-                  or continue
-                </span>
+            <button
+              type="submit"
+              className="mt-6 w-full py-3.5 rounded-xl bg-black text-white font-semibold hover:bg-gray-900 transition shadow-lg"
+            >
+              Create Account
+            </button>
 
-                <div className="flex-1 h-[1px] bg-gray-300"></div>
+            <div className="flex items-center gap-3 my-6">
+              <div className="flex-1 h-px bg-white/40"></div>
+              <span className="text-sm text-white/80">or continue with</span>
+              <div className="flex-1 h-px bg-white/40"></div>
+            </div>
+
+            <button
+              type="button"
+              className="w-full flex items-center justify-center gap-3 py-3 rounded-xl bg-white text-gray-800 font-semibold hover:bg-gray-100 transition"
+            >
+              <img
+                src="https://www.svgrepo.com/show/475656/google-color.svg"
+                alt="Google"
+                className="w-5 h-5"
+              />
+              Google
+            </button>
+
+            <p className="text-center text-white/80 text-sm mt-6">
+              Already have an account?{" "}
+              <Link 
+                to="/login"
+                className="text-white font-semibold cursor-pointer underline"
+              >
+                Sign in
+              </Link>
+            </p>
+          </div>
+        </form>
+
+        {/* Right Branding */}
+        <div className="hidden md:flex bg-[#fafafa] items-center justify-center px-10 relative">
+          <div className="absolute top-8 right-8 w-20 h-20 bg-red-100 rounded-full"></div>
+          <div className="absolute bottom-10 left-10 w-28 h-28 bg-red-50 rounded-full"></div>
+
+          <div className="relative z-10 text-center">
+            <div className="bg-white rounded-3xl shadow-xl p-10">
+              <img
+                src={logo}
+                alt="logo"
+                className="mx-auto mb-8 max-w-[220px]"
+              />
+
+              <h2 className="text-4xl font-bold text-gray-900">Welcome Back</h2>
+
+              <p className="text-gray-500 mt-4 leading-relaxed">
+                Join our platform and explore smarter ways to learn, build, and
+                grow your skills.
+              </p>
+
+              <div className="mt-8 flex items-center justify-center text-2xl font-semibold">
+                <span>Learn</span>
+                <span className="text-red-600 mx-1">.</span>
+                <span>Build</span>
+                <span className="text-red-600 mx-1">.</span>
+                <span>Grow</span>
+                <span className="text-red-600 mx-1">.</span>
               </div>
-              <button className="w-[80%] flex items-center justify-center gap-3 py-2.5 rounded-md bg-white text-gray-800 font-medium border border-gray-300 hover:bg-gray-100 transition mx-8 mt-2">
-                <img
-                  src="https://www.svgrepo.com/show/475656/google-color.svg"
-                  alt="Google"
-                  className="w-5 h-5"
-                />
-                Continue with Google
-              </button>
             </div>
           </div>
         </div>
-        {/* right */}
-        <div className="w-[50%] h-[100%] rounded-r-2xl bg-white md:flex items-center justify-center flex-col hidden">
-          <img src={logo} alt="logo" className="" />
-          <span className="flex items-center justify-center text-2xl md:text-3xl font-semibold">
-            <span>Learn</span>
-            <span className="text-red-600 mx-1 leading-none">.</span>
-            <span>Build</span>
-            <span className="text-red-600 mx-1 leading-none">.</span>
-            <span>Grow</span>
-            <span className="text-red-600 mx-1 leading-none">.</span>
-          </span>
-        </div>
-      </form>
+      </div>
     </div>
   );
 };
