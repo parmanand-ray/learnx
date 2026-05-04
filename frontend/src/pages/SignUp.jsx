@@ -2,15 +2,56 @@ import React, { useState } from "react";
 import logo from "../assets/logo.png";
 import { FaRegEye } from "react-icons/fa";
 import { IoMdEyeOff } from "react-icons/io";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { ClipLoader } from "react-spinners";
+import axios from "axios";
+import { toast } from "react-toastify";
+import { useDispatch } from "react-redux";
+import { setUserData } from "../features/userSlice";
 const SignUp = () => {
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+  const [email, setEmail] = useState("");
+  const [name, setName] = useState("");
+  const [password, setPasswordValue] = useState("");
+  const [role, setRole] = useState("student");
   const [pass, setPassword] = useState("password");
-
+  const [loading, setLoading] = useState(false);
+  const handleSubmit = async (e) => {
+    setLoading(true);
+    try {
+      e.preventDefault();
+      const result = await axios.post(
+        `${import.meta.env.VITE_API_URL}/api/auth/signup`,
+        {
+          name,
+          email,
+          password,
+          role,
+        },
+        { withCredentials: true },
+      );
+      dispatch(setUserData(result.data));
+      setLoading(false);
+      navigate("/");
+      toast.success("Registration successful!");
+    } catch (error) {
+      console.error(
+        "Registration failed:",
+        error.response?.data || error.message,
+      );
+      setLoading(false);
+      toast.error(`${error.response?.data.message || error.message}`);
+    }
+  };
   return (
     <div className="min-h-screen w-full bg-gradient-to-br from-[#f5f5f5] via-[#eeeeee] to-[#d9d9d9] flex items-center justify-center px-4 py-8">
       <div className="w-full max-w-5xl min-h-[620px] bg-white rounded-[28px] shadow-2xl overflow-hidden grid grid-cols-1 md:grid-cols-2">
         {/* Left Form */}
-        <form className="bg-[#2e0ee7cc] px-6 sm:px-10 md:px-12 py-10 flex flex-col justify-center relative overflow-hidden">
+        <form
+          onSubmit={handleSubmit}
+          className="bg-[#2e0ee7cc] px-6 sm:px-10 md:px-12 py-10 flex flex-col justify-center relative overflow-hidden"
+        >
           <div className="absolute -top-24 -left-24 w-64 h-64 bg-white/10 rounded-full"></div>
           <div className="absolute -bottom-28 -right-20 w-72 h-72 bg-black/10 rounded-full"></div>
 
@@ -33,6 +74,8 @@ const SignUp = () => {
                   type="text"
                   placeholder="Enter your name"
                   className="mt-2 w-full px-4 py-3 rounded-xl bg-white/95 text-gray-900 placeholder-gray-400 outline-none focus:ring-2 focus:ring-black transition"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
                 />
               </div>
 
@@ -44,6 +87,8 @@ const SignUp = () => {
                   type="email"
                   placeholder="Enter your email"
                   className="mt-2 w-full px-4 py-3 rounded-xl bg-white/95 text-gray-900 placeholder-gray-400 outline-none focus:ring-2 focus:ring-black transition"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
                 />
               </div>
 
@@ -55,6 +100,8 @@ const SignUp = () => {
                   type={pass}
                   placeholder="Create password"
                   className="mt-2 w-full px-4 py-3 rounded-xl bg-white/95 text-gray-900 placeholder-gray-400 outline-none focus:ring-2 focus:ring-black transition"
+                  value={password}
+                  onChange={(e) => setPasswordValue(e.target.value)}
                 />
                 {pass === "password" ? (
                   <IoMdEyeOff
@@ -73,23 +120,26 @@ const SignUp = () => {
             <div className="mt-5 grid grid-cols-2 gap-3">
               <button
                 type="button"
-                className="py-2.5 rounded-xl border-2 border-white text-white font-medium hover:bg-white hover:text-[#e30e0d] transition"
+                className={`py-2.5 rounded-xl border-2 border-white  font-medium hover:bg-white hover:text-[#e30e0d] transition ${role === "student" ? "bg-white text-[#e30e0d]" : "text-white"}`}
+                onClick={() => setRole("student")}
               >
                 Student
               </button>
               <button
                 type="button"
-                className="py-2.5 rounded-xl border-2 border-white text-white font-medium hover:bg-white hover:text-[#e30e0d] transition"
+                className={`py-2.5 rounded-xl border-2 border-white  font-medium hover:bg-white hover:text-[#e30e0d] transition ${role === "educator" ? "bg-white text-[#e30e0d]" : "text-white"}`}
+                onClick={() => setRole("educator")}
               >
                 Educator
               </button>
             </div>
 
             <button
+              disabled={loading}
               type="submit"
               className="mt-6 w-full py-3.5 rounded-xl bg-black text-white font-semibold hover:bg-gray-900 transition shadow-lg"
             >
-              Create Account
+              {loading ? <ClipLoader size={20} color="white" /> : "Signup"}
             </button>
 
             <div className="flex items-center gap-3 my-6">
@@ -112,7 +162,7 @@ const SignUp = () => {
 
             <p className="text-center text-white/80 text-sm mt-6">
               Already have an account?{" "}
-              <Link 
+              <Link
                 to="/login"
                 className="text-white font-semibold cursor-pointer underline"
               >

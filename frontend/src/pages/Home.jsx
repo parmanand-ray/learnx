@@ -1,7 +1,11 @@
 import React from "react";
-
+import Nav from "../components/Nav";
 const Home = () => {
-  return <div>home</div>;
+  return (
+    <>
+      <Nav />
+    </>
+  );
 };
 
 export default Home;
